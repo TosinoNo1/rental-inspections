@@ -303,7 +303,7 @@ root.addEventListener('submit',async e=>{if(e.target.id!=='newf')return;e.preven
  const id=uid(10),now=new Date().toISOString(),doc={v:2,created:now,updated:now,prop:{addr:g('addr')},info:{tenants:g('tenants'),temails:g('temails'),landlord:g('landlord'),lemail:g('lemail'),deposit:g('deposit'),miDate:g('miDate'),start:g('miDate')},rooms,items:{},photos:{},keys:{},sig:{},sent:{}};
  const btn=e.target.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Creating…';
  try{await store.put(id,doc)}catch(err){toast('Saving is limited in this browser ('+((err&&err.name)||'error')+'). Open the link in Safari or Chrome.',7000)}LIST=LIST.filter(d=>d._id!==id).concat([Object.assign({_id:id},doc)]);try{go('#i-'+id)}catch(err){btn.disabled=false;btn.textContent='Create inspection';toast('Something went wrong opening it: '+((err&&err.message)||err))}});
-oot.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
  if(D.go){go(D.go);return}
  if(D.jump){const t=document.getElementById(D.jump);if(t){if(t.tagName==='DETAILS')t.open=true;t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}return}
  if(D.phase){setPhase(D.phase);repMsg='';render();return}
