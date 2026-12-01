@@ -1,0 +1,330 @@
+<!-- test -->
+line2<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rental Inspections</title>
+<meta name="theme-color" content="#9b3a24"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Inspections">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, evidentiary, thumb-friendly — a record landlord and tenant both trust.
+   IDEA: the clipboard walk-through: one room at a time, rate, snap, sign on the spot.
+   PICTURE: the working checklist itself — big condition buttons, photo strips, signature pad.
+   COLOUR and TYPE: white / night ground, brick red lead, slate support, status green-amber-red; Public Sans.
+   LAYOUT: one narrow column built for phones; sticky top bar, sticky room-to-room bar at the bottom. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15181c);--ink:light-dark(#1d2126,#eceef0);--mute:light-dark(#5d6670,#a3abb4);--line:light-dark(#e1e4e8,#2c3239);--card:light-dark(#f6f7f8,#1c2025);--brick:light-dark(#9b3a24,#e8866a);--brickbg:light-dark(#9b3a24,#8a3320);--slate:light-dark(#33414d,#8fa3b3);--g:light-dark(#2f7d4f,#5fbf86);--f:light-dark(#a8670f,#e0a84a);--p:light-dark(#b8322b,#f07b72)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Public Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.08;margin:0 0 8px;font-weight:800;text-wrap:balance}
+h2{font-size:21px;line-height:1.2;margin:0 0 6px;font-weight:800}h3{font-size:17px;margin:0 0 10px;font-weight:700;line-height:1.3}
+p{margin:0 0 12px}a{color:var(--brick);font-weight:700}.mute{color:var(--mute)}.small{font-size:14px}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:6px max(3vw,10px);min-height:58px}
+.ttl{flex:1;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:17px}
+.st{font-size:13px;color:var(--mute);white-space:nowrap}
+.ib{width:44px;height:44px;border-radius:12px;border:0;background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
+.ib svg,.btn svg,.roomrow svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+main{max-width:760px;margin:0 auto;padding:18px max(4vw,14px) 120px}
+.btn{min-height:48px;padding:0 18px;border-radius:12px;border:2px solid var(--brick);background:var(--brickbg);color:#fff;font:700 16px "Public Sans",sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.gh{background:none;color:var(--brick)}.btn.wide{width:100%}.btn.sm{min-height:44px;font-size:15px;padding:0 14px}.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.danger{border-color:var(--p);color:var(--p);background:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.roomrow:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+label.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+input,textarea,select{font:16px "Public Sans",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:48px;width:100%}
+textarea{min-height:48px;resize:vertical}input:disabled,textarea:disabled,select:disabled{opacity:.7;background:transparent}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--brick);border-radius:14px;overflow:hidden;margin:14px 0}
+.seg button{min-height:50px;border:0;background:none;color:var(--brick);font:700 16px "Public Sans",sans-serif;cursor:pointer}.seg button[aria-pressed=true]{background:var(--brickbg);color:#fff}
+.meter{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;background:var(--brick);border-radius:9px}
+.jump{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}.jump button{flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px "Public Sans",sans-serif;cursor:pointer}
+.floor{font-size:13px;font-weight:700;color:var(--brick);margin:22px 0 8px;letter-spacing:.02em}
+.roomrow{display:grid;grid-template-columns:minmax(0,1fr) auto 20px;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:8px;color:var(--ink);font:inherit;cursor:pointer;min-height:64px}
+.roomrow b{display:block;font-size:16px}.roomrow small{color:var(--mute);font-size:13px}
+.ring{font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--line);white-space:nowrap}.ring.done{background:var(--g);color:#fff}.ring.part{background:var(--f);color:#fff}
+.icard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.icard.worse{border-color:var(--p);box-shadow:inset 4px 0 0 var(--p)}
+.cond{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.cond button{min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px "Public Sans",sans-serif;cursor:pointer}
+.cond button:disabled{cursor:not-allowed;opacity:.55}.cond button[aria-pressed=true]{color:#fff;border-color:transparent;opacity:1}
+.cond .g[aria-pressed=true]{background:var(--g)}.cond .f[aria-pressed=true]{background:var(--f)}.cond .p[aria-pressed=true]{background:var(--p)}.cond .n[aria-pressed=true]{background:var(--slate)}
+.badge{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:7px;color:#fff;white-space:nowrap}.badge.g{background:var(--g)}.badge.f{background:var(--f)}.badge.p{background:var(--p)}.badge.n{background:var(--slate)}.badge.x{background:none;color:var(--mute);border:1px dashed var(--mute)}
+.was{font-size:14px;color:var(--mute);margin:-4px 0 10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.thumbs button{padding:0;border:0;border-radius:10px;overflow:hidden;width:76px;height:76px;cursor:pointer;background:var(--line);position:relative}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}.thumbs .tag{position:absolute;left:4px;bottom:4px;font-size:11px;font-weight:700;background:rgba(0,0,0,.65);color:#fff;padding:1px 5px;border-radius:5px}
+.phrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) 8.5em;gap:8px}
+.navbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);padding:10px max(3vw,10px) calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto 1fr;gap:8px;max-width:760px;margin:0 auto}
+.navbar .btn{min-width:0;padding:0 10px;font-size:15px}.navbar .btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pad{width:100%;height:170px;background:#fff;border:2px dashed var(--mute);border-radius:12px;touch-action:none;display:block;cursor:crosshair}
+.sigimg{width:100%;max-width:340px;background:#fff;border-radius:10px;border:1px solid var(--line);display:block}
+.chk{display:flex;gap:12px;align-items:flex-start;font-size:14px;margin:12px 0}.chk input{width:24px;height:24px;min-height:24px;flex:none;margin-top:1px;accent-color:var(--brick)}
+.err{color:var(--p);font-size:14px;margin:8px 0 0;min-height:1em}.ok{color:var(--g);font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,12,14,.94);display:grid;grid-template-rows:auto 1fr auto;color:#fff}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;margin:auto;display:block}.lb .bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px}.lb .ib{color:#fff}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;font-size:15px;max-width:min(92vw,520px);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.list{display:grid;gap:10px}.empty{text-align:center;padding:40px 16px;border:2px dashed var(--line);border-radius:16px}
+.tpl{display:grid;gap:8px}.tpl label{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;background:var(--bg)}.tpl input{width:22px;height:22px;min-height:22px;flex:none;accent-color:var(--brick)}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:13px;color:var(--mute);font-weight:500}.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.big{font-size:26px;font-weight:800;line-height:1.1}
+details>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px;font-weight:800;font-size:19px}details>summary::-webkit-details-marker{display:none}details>summary::after{content:"+";font-size:24px;color:var(--brick)}details[open]>summary::after{content:"–"}
+@media(min-width:700px){.icard{padding:20px}}
+@media(prefers-reduced-motion:no-preference){.meter i{transition:width .35s ease}}
+@media print{.top,.navbar,.btn,.jump,.seg{display:none!important}}
+</style></head><body><div id="root"><main><p class="mute">Loading inspections…</p></main></div><div id="ov"></div>
+<script>{
+const $=s=>document.querySelector(s),root=$('#root');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=n=>{let s='';const a='abcdefghijklmnopqrstuvwxyz0123456789';const r=crypto.getRandomValues(new Uint8Array(n||10));for(const b of r)s+=a[b%36];return s};
+const C=[['g','Good'],['f','Fair'],['p','Poor'],['n','N/A']],CN={g:'Good',f:'Fair',p:'Poor',n:'N/A'},RANK={g:3,f:2,p:1};
+const KEYS=['Front door keys','Garage door remotes','Mailbox key','Other keys / fobs','Electric meter reading','Water meter reading','Gas meter reading (if any)'];
+const money=v=>{const n=parseFloat(String(v==null?'':v).replace(/[^0-9.]/g,''));return isNaN(n)?0:n};
+const usd=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});
+const when=iso=>{try{return new Date(iso).toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'})}catch(e){return String(iso)}};
+const day=d=>{if(!d)return '';try{return new Date(d+'T12:00').toLocaleDateString('en-US',{dateStyle:'medium'})}catch(e){return d}};
+const IC={back:'<svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>',next:'<svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>',cam:'<svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',img:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',pdf:'<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',mail:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>'};
+/* ---------- layouts ---------- */
+const GEN=['Front door, lock & deadbolt','Doorbell & exterior lights','Smoke detectors (all floors)','Carbon monoxide detector','Thermostat & HVAC','Water heater','Stairs & railings','Window screens (overall)','Exterior siding & gutters (visible)'];
+const BED=['Walls & paint','Ceiling','Flooring / carpet','Windows & blinds','Closet & doors','Entry door & lock','Lights & switches','Outlets'];
+const BATH=['Shower head, valve & drain','Toilet','Vanity, sink & faucet','Mirror','Flooring','Exhaust fan','Towel bars & hardware'];
+const KIT=['Cabinets & drawers','Countertops','Sink & faucet','Garbage disposal','Refrigerator & freezer','Range / oven & burners','Microwave / range hood','Dishwasher','Flooring','Lighting','Outlets (GFCI)'];
+const LIV=['Walls & paint','Ceiling','Flooring','Windows & blinds','Lights & switches','Outlets'];
+const LAU=['Washing machine (test run)','Dryer (test run)','Dryer vent & lint trap','Water hookups & drain','Flooring & shelving'];
+const TPL={
+ th:{n:'Townhouse · 3 floors · garage · deck',d:'The 1837 Roslynhill Trail layout: garage & rec room, main living level with deck, 3 bedrooms up.',r:[['Whole house','Whole house & systems',GEN],['1st floor','Garage (single car)',['Garage door','Opener & wall button','Walls & ceiling','Floor (stains, cracks)','Lighting & outlets','Door into house']],['1st floor','Enclosed rec room',LIV.concat(['Closet / storage','Sliding door: glass & frame','Sliding door: track, lock & screen'])],['1st floor','Back of house',['Rear patio / yard area','Exterior light by slider']],['2nd floor','Living room',LIV.slice(0,4).concat(['Ceiling fan: blades & motor','Ceiling fan: light & controls','Lights & switches','Outlets'])],['2nd floor','Dining area',['Walls & paint','Flooring','Light fixture','Windows & blinds']],['2nd floor','Kitchen & island',KIT.slice(0,2).concat(['Island: top & base'],KIT.slice(2))],['2nd floor','Pantry',['Door','Shelving','Light']],['2nd floor','Half bathroom',['Toilet','Sink & vanity','Mirror','Flooring','Exhaust fan','Lights & outlet']],['2nd floor','Deck',['Deck boards','Railings','Deck door: glass, lock & screen','Deck stairs (if any)','Exterior light']],['3rd floor','Upper hallway',['Walls & paint','Flooring','Linen closet','Lights']],['3rd floor','Primary bedroom',BED],['3rd floor','Primary bath (standing shower)',['Shower walls, grout & caulk','Shower door / glass'].concat(BATH)],['3rd floor','Bedroom 2',BED],['3rd floor','Bedroom 3',BED],['3rd floor','Full hall bathroom',['Tub / shower, grout & caulk'].concat(BATH)],['3rd floor','Laundry',LAU]]},
+ sf:{n:'Single-family house · 3 bed · 2 bath',d:'Living, kitchen, 3 bedrooms, 2 baths, laundry, garage & yard.',r:[['Whole house','Whole house & systems',GEN],['Main floor','Entry & hallway',['Walls & paint','Flooring','Closet','Lights']],['Main floor','Living room',LIV],['Main floor','Kitchen',KIT],['Main floor','Dining area',['Walls & paint','Flooring','Light fixture','Windows & blinds']],['Bedrooms','Primary bedroom',BED],['Bedrooms','Primary bathroom',['Tub / shower, grout & caulk'].concat(BATH)],['Bedrooms','Bedroom 2',BED],['Bedrooms','Bedroom 3',BED],['Bedrooms','Hall bathroom',['Tub / shower, grout & caulk'].concat(BATH)],['Utility','Laundry',LAU],['Outside','Garage',['Garage door & opener','Walls & floor','Lighting & outlets']],['Outside','Yard, fence & driveway',['Lawn & landscaping','Fence & gates','Driveway & walkways']]]},
+ ap:{n:'Apartment / condo · 2 bed · 1 bath',d:'Entry, living, kitchen, 2 bedrooms, 1 bath, laundry, balcony.',r:[['Whole unit','Whole unit & systems',GEN.filter(x=>!/Stairs|siding/i.test(x))],['Living','Entry & hallway',['Walls & paint','Flooring','Closet','Lights']],['Living','Living room',LIV],['Living','Kitchen',KIT],['Bedrooms','Bedroom 1',BED],['Bedrooms','Bedroom 2',BED],['Bedrooms','Bathroom',['Tub / shower, grout & caulk'].concat(BATH)],['Utility','Laundry',LAU],['Outside','Balcony / patio',['Surface','Railings','Door & screen']]]},
+ bl:{n:'Start almost blank',d:'Just whole-house systems; add your own rooms and items.',r:[['Whole house','Whole house & systems',GEN]]}};
+const mkRooms=spec=>spec.map(([fl,n,its])=>({id:uid(6),fl,n,it:its.map(t=>({id:uid(8),t}))}));
+const copyRooms=rs=>rs.map(r=>({id:uid(6),fl:r.fl,n:r.n,it:r.it.map(x=>({id:uid(8),t:x.t}))}));
+/* ---------- on-device storage (IndexedDB) ---------- */
+const MEM={insp:new Map(),photos:new Map()};let IDB=null;
+function idbOpen(){return new Promise(res=>{try{const r=indexedDB.open('rental-inspections',1);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('insp'))d.createObjectStore('insp');if(!d.objectStoreNames.contains('photos'))d.createObjectStore('photos')};r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);r.onblocked=()=>res(null)}catch(e){res(null)}})}
+function tx(store,mode,fn){if(!IDB)return Promise.resolve(fn(null));return new Promise((res,rej)=>{const t=IDB.transaction(store,mode),os=t.objectStore(store);let out;const q=fn(os);if(q&&'onsuccess' in q)q.onsuccess=()=>{out=q.result};t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})}
+const store={
+ all:async()=>{if(!IDB)return [...MEM.insp.entries()].map(([k,v])=>Object.assign({_id:k},v));const keys=await tx('insp','readonly',os=>os.getAllKeys()),vals=await tx('insp','readonly',os=>os.getAll());return vals.map((v,i)=>Object.assign({_id:keys[i]},v))},
+ put:(id,doc)=>IDB?tx('insp','readwrite',os=>os.put(doc,id)):(MEM.insp.set(id,doc),Promise.resolve()),
+ del:id=>IDB?tx('insp','readwrite',os=>os.delete(id)):(MEM.insp.delete(id),Promise.resolve()),
+ putPhoto:(id,blob)=>IDB?tx('photos','readwrite',os=>os.put(blob,id)):(MEM.photos.set(id,blob),Promise.resolve()),
+ getPhoto:id=>IDB?tx('photos','readonly',os=>os.get(id)):Promise.resolve(MEM.photos.get(id)),
+ delPhoto:id=>IDB?tx('photos','readwrite',os=>os.delete(id)):(MEM.photos.delete(id),Promise.resolve())};
+const DB=true,AS=true;
+/* ---------- state ---------- */
+let LIST=[],listState='loading',view={v:'home'},S=null,SID=null,saveT=null,saving=false,again=false,status='',needRender=false,arm='',repMsg='',busy=false;
+const URLS={};
+const purl=id=>URLS[id]||'data:image/gif;base64,R0lGODlhAQABAAAAACw=';
+async function preload(d){const ids=Object.values(d.photos||{}).flat().map(p=>p.id).filter(id=>!URLS[id]);for(const id of ids){try{const b=await store.getPhoto(id);if(b)URLS[id]=URL.createObjectURL(b)}catch(e){}}}
+const allItems=s=>(s||S).rooms.flatMap(r=>r.it.map(x=>({r,x})));
+const it=id=>S.items[id]||(S.items[id]={});
+const rated=(ph,list,s)=>{s=s||S;return (list||allItems(s)).filter(o=>(s.items[o.x.id]||{})[ph]).length};
+const locked=(ph,s)=>{s=s||S;return !!(s.sig[ph+'T']||s.sig[ph+'L'])};
+const full=(ph,s)=>{s=s||S;return !!(s.sig[ph+'T']&&s.sig[ph+'L'])};
+const worse=id=>{const o=S.items[id]||{};return o.mo&&o.mi&&RANK[o.mo]&&RANK[o.mi]&&RANK[o.mo]<RANK[o.mi]};
+const photos=(id,ph)=>(S.photos[id]||[]).filter(p=>!ph||p.ph===ph);
+const emails=()=>(String(S.info.lemail||'')+','+String(S.info.temails||'')).split(/[\s,;]+/).map(x=>x.trim()).filter(x=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x));
+function norm(d){d=JSON.parse(JSON.stringify(d||{}));delete d._id;d.prop=d.prop||{};d.info=d.info||{};d.rooms=d.rooms||[];d.items=d.items||{};d.photos=d.photos||{};d.keys=d.keys||{};d.sig=d.sig||{};d.sent=d.sent||{};return d}
+function phaseOf(id){try{const p=localStorage.getItem('ph-'+id);if(p)return p}catch(e){}return S&&full('mi')?'mo':'mi'}
+let phase='mi';
+function setPhase(p){phase=p;try{localStorage.setItem('ph-'+SID,p)}catch(e){}}
+function statusOf(d){const n=allItems(d).length||1;if(full('mo',d))return ['Complete','done'];if(full('mi',d)){const r=rated('mo',null,d);return r?['Move-out '+Math.round(r/n*100)+'%','part']:['Move-in signed','done']}const r=rated('mi',null,d);return ['Move-in '+Math.round(r/n*100)+'%',r?'part':'']}
+/* ---------- saving ---------- */
+function setStatus(t){status=t;const e=$('#st');if(e)e.textContent=t}
+function touch(){if(!S)return;S.updated=new Date().toISOString();clearTimeout(saveT);saveT=setTimeout(flush,400);setStatus('Saving…')}
+async function flush(){clearTimeout(saveT);saveT=null;if(!S||!SID)return;if(saving){again=true;return}saving=true;
+ try{const doc=JSON.parse(JSON.stringify(S));await store.put(SID,doc);const i=LIST.findIndex(x=>x._id===SID);const e=Object.assign({_id:SID},doc);if(i<0)LIST.push(e);else LIST[i]=e;setStatus(IDB?'Saved on this device':'Not saved — private browsing?')}catch(e){setStatus(e&&e.name==='QuotaExceededError'?'Phone storage full':'Not saved')}
+ saving=false;if(again){again=false;flush()}}
+function toast(t,ms){const o=$('#ov');const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=t;o.appendChild(d);setTimeout(()=>d.remove(),ms||3800)}
+/* ---------- routing ---------- */
+function go(h){if(saveT)flush();if((location.hash||'#')!==h)location.hash=h;else route()}
+function route(){const h=location.hash.slice(1);let m;
+ if(h==='new')view={v:'new'};
+ else if(m=h.match(/^i-([a-z0-9]+)$/))view={v:'insp',id:m[1]};
+ else if(m=h.match(/^r-([a-z0-9]+)-([a-z0-9]+)$/))view={v:'room',id:m[1],rid:m[2]};
+ else view={v:'home'};
+ if(view.id&&view.id!==SID){const d=LIST.find(x=>x._id===view.id);if(d){SID=view.id;S=norm(d);phase=phaseOf(SID);repMsg='';arm='';preload(S).then(()=>render())}else{S=null;SID=null}}
+ render(true)}
+window.addEventListener('hashchange',route);
+/* ---------- render ---------- */
+function top(back,title,right){return '<div class="top">'+(back?'<button class="ib" type="button" data-go="'+back+'" aria-label="Back">'+IC.back+'</button>':'')+'<div class="ttl">'+title+'</div><span class="st" id="st">'+esc(right||status)+'</span></div>'}
+function render(scroll){const a=document.activeElement;if(!scroll&&a&&root.contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.type!=='checkbox'){needRender=true;return}needRender=false;const y=scrollY;
+ let h='';if(view.v==='home')h=homeV();else if(view.v==='new')h=newV();else if(!S)h=top('#','Inspection')+'<main><p class="mute">'+(listState==='loading'?'Loading…':'This inspection could not be found. It may have been deleted, or you may not have access.')+'</p></main>';else if(view.v==='insp')h=inspV();else h=roomV();
+ root.innerHTML=h;scrollTo(0,scroll?0:y);if(view.v==='insp'&&S)afterInsp()}
+root.addEventListener('focusout',()=>{setTimeout(()=>{if(needRender&&!(document.activeElement&&root.contains(document.activeElement)&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))render()},50)});
+function homeV(){const L=LIST.slice().sort((a,b)=>String(b.updated||'').localeCompare(String(a.updated||'')));
+ let body;
+ if(listState==='nodb')body='';
+ else if(listState==='loading')body='<p class="mute">Loading inspections…</p>';
+ else if(listState==='slow')body='<p class="mute">Still connecting… your inspections will appear when the connection returns.</p>';
+ else if(listState==='err')body='<div class="empty"><p>Inspections can’t be loaded right now. Reload the page to try again.</p></div>';
+ else if(!L.length)body='<div class="empty"><h3>No inspections yet</h3><p class="mute small">Start one at move-in. You’ll use the same record at move-out.</p></div>';
+ else body='<div class="list">'+L.map(d=>{const dd=norm(d),[t,c]=statusOf(dd);return '<button class="roomrow" type="button" data-go="#i-'+esc(d._id)+'"><span><b>'+esc(dd.prop.addr||'Untitled property')+'</b><small>'+esc(dd.info.tenants||'Tenant not set')+(dd.info.miDate?' · Move-in '+esc(day(dd.info.miDate)):'')+'</small></span><span class="ring '+c+'">'+esc(t)+'</span><span>'+IC.next+'</span></button>'}).join('')+'</div>';
+ return top('','Rental inspections')+'<main><h1>Move‑in / move‑out inspections</h1><p class="mute">Walk each room on your phone, rate it, take photos and sign on the spot. Then share the signed PDF with everyone.</p><p><button class="btn wide" type="button" data-go="#new">'+IC.plus+'New inspection</button></p><h2 style="margin-top:22px">Your inspections</h2>'+body+'<div class="card" style="margin-top:22px"><h3>Saved on this device</h3><p class="small mute">Inspections and photos are kept in this browser on this phone — nothing is uploaded. Tap <b>Back up</b> on each inspection and keep the file (email it to yourself or save it to Drive / iCloud) so you can restore it at move-out, even on a new phone.</p>'+(IDB?'':'<p class="small" style="color:var(--p)">This browser isn’t letting the page save (private browsing?). Open the link in a normal tab.</p>')+'<button class="btn gh sm" type="button" data-act="restore">Restore from a backup file</button></div></main>'}
+function fld(label,path,val,dis,type,ph){return '<label class="f">'+label+'<input '+(type?'type="'+type+'" ':'')+(type==='email'?'inputmode="email" autocomplete="off" ':'')+'data-f="'+path+'" value="'+esc(val)+'"'+(ph?' placeholder="'+esc(ph)+'"':'')+(dis?' disabled':'')+'></label>'}
+function newV(){const prev=LIST.filter(d=>d.rooms&&d.rooms.length);
+ return top('#','New inspection')+'<main><form id="newf"><div class="card"><h2>Property</h2><div class="grid"><label class="f">Address<input name="addr" required value="" placeholder="Street, city, state" autocomplete="street-address"></label><label class="f">Move-in date<input name="miDate" type="date" value="'+new Date().toISOString().slice(0,10)+'"></label></div></div>'+
+ '<div class="card"><h2>People</h2><p class="mute small">Used to address the signed PDF. Separate several tenant emails with commas.</p><div class="grid"><label class="f">Tenant name(s)<input name="tenants"></label><label class="f">Tenant email(s)<input name="temails" inputmode="email"></label><label class="f">Landlord / agent<input name="landlord"></label><label class="f">Landlord email<input name="lemail" inputmode="email"></label><label class="f">Security deposit ($)<input name="deposit" inputmode="decimal"></label></div></div>'+
+ '<div class="card"><h2>Room layout</h2><p class="mute small">You can add or remove rooms and items afterwards.</p><div class="tpl">'+Object.entries(TPL).map(([k,t],i)=>'<label><input type="radio" name="tpl" value="t:'+k+'"'+(i===0?' checked':'')+'><span><b>'+esc(t.n)+'</b><br><span class="small mute">'+esc(t.d)+'</span></span></label>').join('')+prev.map(d=>'<label><input type="radio" name="tpl" value="c:'+esc(d._id)+'"><span><b>Same rooms as '+esc((d.prop||{}).addr||'a previous inspection')+'</b><br><span class="small mute">'+esc((d.info||{}).tenants||'')+'</span></span></label>').join('')+'</div></div><button class="btn wide" type="submit">Create inspection</button></form></main>'}
+function inspV(){const L=locked('mi'),LO=locked('mo'),A=allItems(),n=A.length,r=rated(phase),ph=Object.values(S.photos).flat().filter(p=>p.ph===phase).length,fl=[...new Set(S.rooms.map(x=>x.fl))];
+ let h=top('#',esc(S.prop.addr||'Inspection'))+'<main><h1>'+esc(S.prop.addr||'Inspection')+'</h1><p class="mute">'+esc(S.info.tenants||'Tenant not set')+(S.info.miDate?' · Move-in '+esc(day(S.info.miDate)):'')+'</p>'+
+ '<div class="seg" role="group" aria-label="Inspection"><button type="button" data-phase="mi" aria-pressed="'+(phase==='mi')+'">Move-in'+(full('mi')?' ✓':'')+'</button><button type="button" data-phase="mo" aria-pressed="'+(phase==='mo')+'">Move-out'+(full('mo')?' ✓':'')+'</button></div>'+
+ '<div class="meter" aria-hidden="true"><i style="width:'+Math.round(r/(n||1)*100)+'%"></i></div><p class="small mute" style="margin-top:6px">'+r+' of '+n+' items rated · '+ph+' photo'+(ph===1?'':'s')+(phase==='mo'&&!full('mi')?' · Move-in isn’t signed yet':'')+'</p>'+
+ '<div class="jump"><button type="button" data-jump="s-det">Details</button><button type="button" data-jump="s-rooms">Rooms</button><button type="button" data-jump="s-keys">Keys & meters</button>'+(phase==='mo'?'<button type="button" data-jump="s-sum">Charges</button>':'')+'<button type="button" data-jump="s-sign">Sign & send</button></div>'+
+ '<details class="card" id="s-det"'+(S.info.tenants&&S.info.landlord&&emails().length?'':' open')+'><summary>Lease & parties</summary><div class="grid" style="margin-top:10px">'+fld('Property address','prop.addr',S.prop.addr,L)+fld('Tenant name(s)','info.tenants',S.info.tenants,L)+fld('Tenant email(s)','info.temails',S.info.temails,LO,'email')+fld('Tenant phone','info.tphone',S.info.tphone,L,'tel')+fld('Landlord / agent','info.landlord',S.info.landlord,L)+fld('Landlord email','info.lemail',S.info.lemail,LO,'email')+fld('Security deposit ($)','info.deposit',S.info.deposit,L,'','0.00')+fld('Lease start','info.start',S.info.start,L,'date')+fld('Lease end','info.end',S.info.end,L,'date')+fld('Move-in inspection date','info.miDate',S.info.miDate,L,'date')+fld('Move-out inspection date','info.moDate',S.info.moDate,LO,'date')+fld('Tenant forwarding address','info.fwd',S.info.fwd,LO)+'</div>'+(L?'<p class="small mute" style="margin-top:10px">Move-in details are locked by signature.</p>':'')+'</details>'+
+ '<div id="s-rooms"><h2 style="margin-top:20px">Rooms</h2><p class="small mute">Tap a room to rate each item and take photos.</p>'+fl.map(f=>'<div class="floor">'+esc(f)+'</div>'+S.rooms.filter(x=>x.fl===f).map(rm=>{const l=rm.it.map(x=>({r:rm,x})),k=rated(phase,l),pc=rm.it.reduce((a,x)=>a+photos(x.id,phase).length,0),bad=phase==='mo'&&rm.it.some(x=>worse(x.id));return '<button class="roomrow" type="button" data-go="#r-'+SID+'-'+rm.id+'"><span><b>'+esc(rm.n)+'</b><small>'+rm.it.length+' items · '+pc+' photo'+(pc===1?'':'s')+(bad?' · <span style="color:var(--p);font-weight:700">damage noted</span>':'')+'</small></span><span class="ring '+(k===rm.it.length?'done':k?'part':'')+'">'+k+'/'+rm.it.length+'</span><span>'+IC.next+'</span></button>'}).join('')).join('')+
+ (L?'':'<div class="card" style="margin-top:12px"><h3>Add a room</h3><div class="grid"><label class="f">Floor / area<input id="nrf" list="fls" placeholder="e.g. 2nd floor"><datalist id="fls">'+fl.map(f=>'<option value="'+esc(f)+'">').join('')+'</datalist></label><label class="f">Room name<input id="nrn" placeholder="e.g. Office"></label></div><p style="margin-top:10px"><button class="btn gh sm" type="button" data-act="addroom">'+IC.plus+'Add room</button></p></div>')+'</div>'+
+ '<div class="card" id="s-keys"><h2>Keys, remotes & meters</h2><table><thead><tr><th>Item</th><th>Move-in</th><th>Move-out</th></tr></thead><tbody>'+KEYS.map((k,i)=>{const o=S.keys['k'+i]||{};return '<tr><td>'+k+'</td><td><input aria-label="'+k+' at move-in" data-f="keys.k'+i+'.mi" value="'+esc(o.mi)+'"'+(L?' disabled':'')+'></td><td><input aria-label="'+k+' at move-out" data-f="keys.k'+i+'.mo" value="'+esc(o.mo)+'"'+(LO||!full('mi')?' disabled':'')+'></td></tr>'}).join('')+'</tbody></table></div>'+
+ (phase==='mo'?'<div class="card" id="s-sum">'+sumV()+'</div>':'')+
+ '<div id="s-sign" style="margin-top:22px">'+signV()+'</div>'+
+ '<details class="card" style="margin-top:20px"><summary>Maryland deposit rules</summary><ul class="small"><li>A tenant may ask, by certified mail within 15 days of moving in, for an inspection with the landlord to list existing damage.</li><li>To attend the move-out walk-through, the tenant gives at least 15 days’ notice by certified mail with the move date and new address; the inspection happens within 5 days before or after the move.</li><li>Within 45 days after the tenancy ends, the landlord returns the deposit with interest, or mails an itemized list of damages withheld.</li><li>General information, not legal advice — see Md. Real Property §8-203 and §8-203.1. Other states differ.</li></ul></details>'+
+ '<p style="margin-top:30px"><button class="btn danger sm" type="button" data-act="del">'+(arm==='del'?'Tap again to delete this inspection':'Delete inspection')+'</button></p></main>';return h}
+function sumV(){const list=allItems().filter(o=>worse(o.x.id)||money((S.items[o.x.id]||{}).cost)>0),tot=list.reduce((a,o)=>a+money(S.items[o.x.id].cost),0),dep=money(S.info.deposit);
+ return '<h2>Move-out charges</h2><p class="small mute">Items worse than at move-in, or with a charge. Normal wear and tear shouldn’t be charged.</p>'+(list.length?'<table><thead><tr><th>Item</th><th>In / Out</th><th class="num">Charge</th></tr></thead><tbody>'+list.map(o=>{const v=S.items[o.x.id];return '<tr><td>'+esc(o.r.n)+'<br><span class="small mute">'+esc(o.x.t)+(v.mon?' — '+esc(v.mon):'')+'</span></td><td>'+(v.mi?CN[v.mi]:'—')+' / '+(v.mo?CN[v.mo]:'—')+'</td><td class="num">'+usd(money(v.cost))+'</td></tr>'}).join('')+'</tbody></table>':'<p>Nothing recorded yet.</p>')+
+ '<div class="grid" style="margin-top:12px"><div><div class="small mute">Deposit</div><div class="big">'+usd(dep)+'</div></div><div><div class="small mute">Charges</div><div class="big" style="color:var(--p)">'+usd(tot)+'</div></div><div><div class="small mute">To return (before interest)</div><div class="big" style="color:var(--g)">'+usd(Math.max(0,dep-tot))+'</div></div></div>'}
+function sigCard(key,title,role){const s=S.sig[key];
+ if(s){const src=String(s.img||'').indexOf('data:image/png;base64,')===0?s.img:purl(s.img);return '<div class="card"><h3>'+title+'</h3><img class="sigimg" alt="Signature of '+esc(s.name)+'" src="'+esc(src)+'"><p style="margin:10px 0 0"><b>'+esc(s.name)+'</b><br><span class="small mute">Signed electronically '+esc(when(s.at))+'</span><br><span class="small mute">Record fingerprint '+esc(s.hash)+' · <span data-verify="'+key+'">checking…</span></span></p></div>'}
+ const nm=key.slice(2)==='T'?S.info.tenants:S.info.landlord;
+ return '<div class="card" data-sigcard="'+key+'"><h3>'+title+'</h3><p class="small mute">'+role+'</p><label class="f">Full legal name<input data-n="'+key+'" value="'+esc(nm)+'" autocomplete="name"></label><p class="small mute" style="margin:12px 0 6px">Sign below with your finger</p><canvas class="pad" data-pad="'+key+'"></canvas><label class="chk"><input type="checkbox" data-agree="'+key+'"><span>I reviewed this '+(key[1]==='i'?'move-in':'move-out')+' record, including photos, agree it is accurate, and adopt this as my legally binding electronic signature.</span></label><div class="btns"><button type="button" class="btn" data-sign="'+key+'">Sign</button><button type="button" class="btn gh" data-clear="'+key+'">Clear</button></div><p class="err" data-err="'+key+'"></p></div>'}
+function signV(){const ph=phase,n=ph==='mi'?'Move-in':'Move-out',L=locked(ph),F=full(ph),sent=S.sent[ph];
+ if(ph==='mo'&&!full('mi'))return '<h2>Sign & send</h2><p class="mute">Move-out signing opens after the move-in record is signed by both parties.</p>';
+ let h='<h2>'+n+' — sign & send</h2><p class="small mute">'+(F?'<span class="ok">Signed by both parties.</span> The '+n.toLowerCase()+' record is locked.':L?'One party has signed. The record is locked until the other signs.':'Both parties sign after every item is rated. Hand the phone to the tenant for their signature.')+'</p>';
+ h+=sigCard(ph+'T','Tenant','Resident(s) of '+esc(S.prop.addr||'the property'))+sigCard(ph+'L','Landlord / agent','Owner or authorized agent');
+ if(L&&!F)h+='<p><button type="button" class="btn gh sm" data-act="unlock">'+(arm==='unlock'?'Tap again to remove the signature':'Unlock to make changes (removes signature)')+'</button></p>';
+ const to=emails();
+ const ready=PDFB&&PDFB.key===S.updated,mt='mailto:'+to.join(',')+'?subject='+encodeURIComponent(subj(ph))+'&body='+encodeURIComponent(mailBody(ph)+'\n(PDF report attached.)');
+ h+='<div class="card" id="rep"><h2>Final report</h2>'+(F?(sent?'<p class="small"><span class="ok">Shared '+esc(when(sent.at))+'</span>'+(sent.to&&sent.to.length?' for '+esc(sent.to.join(', ')):'')+'</p>':'<p class="small"><span class="ok">Signed.</span> Send the PDF to '+(to.length?esc(to.join(', ')):'everyone — add emails under Lease & parties')+'.</p>'):'<p class="small mute">After both parties sign, send everyone the PDF with every rating, note, photo and signature. You can make a draft PDF any time.</p>')+
+ (ready?'<div class="btns">'+(F?'<button class="btn" type="button" data-act="mail">'+IC.mail+'Email all parties</button>':'')+'<button class="btn'+(F?' gh':'')+'" type="button" data-act="share">Share PDF</button><button class="btn gh" type="button" data-act="pdf">'+IC.pdf+'Download / print</button></div>'+(F&&to.length?'<p class="small mute" style="margin-top:10px">No share button on your phone? Download the PDF, then <a href="'+esc(mt)+'">open an email to all parties</a> and attach it.</p>':''):'<div class="btns"><button class="btn" type="button" data-act="make"'+(busy?' disabled':'')+'>'+IC.pdf+(F?'Create the signed PDF':'Create draft PDF')+'</button></div>')+
+ '<p class="small" id="repmsg" style="margin-top:10px">'+esc(repMsg)+'</p><hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><p class="small mute">Keep a backup of this inspection (with photos) for move-out.</p><button class="btn gh sm" type="button" data-act="backup">Back up this inspection</button></div>';return h}
+function roomV(){const i=S.rooms.findIndex(r=>r.id===view.rid);if(i<0)return top('#i-'+SID,'Room')+'<main><p>Room not found.</p></main>';
+ const rm=S.rooms[i],ph=phase,L=locked(ph),LI=locked('mi'),k=rated(ph,rm.it.map(x=>({r:rm,x}))),prev=S.rooms[i-1],nx=S.rooms[i+1],dis=L||(ph==='mo'&&!full('mi'));
+ let h=top('#i-'+SID,esc(rm.n),k+'/'+rm.it.length)+'<main><p class="small mute" style="margin:0 0 4px">'+esc(rm.fl)+' · '+(ph==='mi'?'Move-in':'Move-out')+'</p><h1>'+esc(rm.n)+'</h1>'+(dis?'<p class="small mute">'+(L?'Locked — this record has been signed.':'Move-out opens after move-in is signed.')+'</p>':'<p class="small mute">Tap a rating, add a note, and photograph anything worth remembering.</p>');
+ h+=rm.it.map(x=>{const o=it(x.id),mip=photos(x.id,'mi'),cur=photos(x.id,ph);
+  return '<div class="icard'+(ph==='mo'&&worse(x.id)?' worse':'')+'"><h3>'+esc(x.t)+'</h3>'+
+  (ph==='mo'?'<div class="was">At move-in: '+(o.mi?'<span class="badge '+o.mi+'">'+CN[o.mi]+'</span>':'<span class="badge x">Not rated</span>')+(o.min?'<span>'+esc(o.min)+'</span>':'')+'</div>'+(mip.length?'<div class="thumbs" style="margin:-4px 0 12px">'+mip.map(p=>thumb(x.id,p)).join('')+'</div>':''):'')+
+  '<div class="cond" role="group" aria-label="Condition of '+esc(x.t)+'">'+C.map(([c,l])=>'<button type="button" class="'+c+'" data-c="'+c+'" data-id="'+x.id+'" aria-pressed="'+(o[ph]===c)+'"'+(dis?' disabled':'')+'>'+l+'</button>').join('')+'</div>'+
+  (ph==='mo'?'<div class="row2"><input aria-label="Move-out notes" data-f="items.'+x.id+'.mon" value="'+esc(o.mon)+'" placeholder="Notes: damage beyond wear?"'+(dis?' disabled':'')+'><input aria-label="Charge in dollars" inputmode="decimal" data-f="items.'+x.id+'.cost" value="'+esc(o.cost)+'" placeholder="$ charge"'+(dis?' disabled':'')+'></div>':'<input aria-label="Notes" data-f="items.'+x.id+'.min" value="'+esc(o.min)+'" placeholder="Notes: location of marks, wear…"'+(dis?' disabled':'')+'>')+
+  (cur.length?'<div class="thumbs">'+cur.map(p=>thumb(x.id,p)).join('')+'</div>':'')+
+  (dis?'':AS?'<div class="phrow"><button class="btn gh sm" type="button" data-photo="'+x.id+'" data-cap="1">'+IC.cam+'Take photo</button><button class="btn gh sm" type="button" data-photo="'+x.id+'">'+IC.img+'Upload</button></div>':'<p class="small mute" style="margin:10px 0 0">Photos need edit access to this page.</p>')+'</div>'}).join('');
+ if(!LI)h+='<div class="card"><h3>Add an item to this room</h3><div class="row2" style="grid-template-columns:minmax(0,1fr) auto"><input id="nit" placeholder="e.g. Window seat"><button class="btn gh sm" type="button" data-act="additem">Add</button></div><p style="margin:14px 0 0"><button class="btn danger sm" type="button" data-act="delroom">'+(arm==='delroom'?'Tap again to remove this room':'Remove room')+'</button></p></div>';
+ h+='</main><nav class="navbar" aria-label="Rooms">'+(prev?'<button class="btn gh sm" type="button" data-go="#r-'+SID+'-'+prev.id+'">'+IC.back+'<span>'+esc(prev.n)+'</span></button>':'<span></span>')+'<button class="btn gh sm" type="button" data-go="#i-'+SID+'">All rooms</button>'+(nx?'<button class="btn sm" type="button" data-go="#r-'+SID+'-'+nx.id+'"><span>'+esc(nx.n)+'</span>'+IC.next+'</button>':'<button class="btn sm" type="button" data-go="#i-'+SID+'"><span>Finish</span>'+IC.next+'</button>')+'</nav>';return h}
+function thumb(id,p){return '<button type="button" data-view="'+id+'|'+esc(p.id)+'" aria-label="View photo"><img loading="lazy" alt="" src="'+esc(purl(p.id))+'"><span class="tag">'+(p.ph==='mi'?'In':'Out')+'</span></button>'}
+/* ---------- after render: pads + fingerprints ---------- */
+function afterInsp(){document.querySelectorAll('canvas[data-pad]').forEach(pad);verify()}
+function pad(c){const r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=Math.max(1,r.width*d);c.height=Math.max(1,r.height*d);const x=c.getContext('2d');x.scale(d,d);x.lineWidth=2.6;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#14181d';let on=false;const pt=e=>{const b=c.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+ c.onpointerdown=e=>{e.preventDefault();on=true;try{c.setPointerCapture(e.pointerId)}catch(_){}const[a,b]=pt(e);x.beginPath();x.moveTo(a,b);x.lineTo(a+.1,b+.1);x.stroke();c.dataset.drawn='1'};
+ c.onpointermove=e=>{if(!on)return;e.preventDefault();const[a,b]=pt(e);x.lineTo(a,b);x.stroke()};c.onpointerup=c.onpointercancel=()=>{on=false}}
+function phaseData(ph){const items={},ph2={};allItems().forEach(({x})=>{const o=S.items[x.id]||{};items[x.id]=ph==='mi'?[x.t,o.mi||'',o.min||'']:[x.t,o.mi||'',o.min||'',o.mo||'',o.mon||'',o.cost||''];ph2[x.id]=(S.photos[x.id]||[]).filter(p=>ph==='mo'||p.ph==='mi').map(p=>p.id)});
+ const keys=KEYS.map((k,i)=>{const o=S.keys['k'+i]||{};return ph==='mi'?[o.mi||'']:[o.mi||'',o.mo||'']});const inf=Object.assign({},S.info);delete inf.temails;delete inf.lemail;if(ph==='mi'){delete inf.moDate;delete inf.fwd}
+ return JSON.stringify({a:S.prop.addr,inf,rooms:S.rooms.map(r=>[r.fl,r.n]),items,ph2,keys})}
+async function sha(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,16)}catch(e){return 'n/a'}}
+async function verify(){for(const k of ['miT','miL','moT','moL']){const s=S.sig[k],e=document.querySelector('[data-verify="'+k+'"]');if(!s||!e)continue;const h=await sha(phaseData(k.slice(0,2)));e.textContent=h===s.hash?'matches record':'record changed after signing';e.style.color=h===s.hash?'var(--g)':'var(--p)'}}
+/* ---------- photos ---------- */
+async function shrink(file,max,stamp){let bmp;try{bmp=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){bmp=await new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=URL.createObjectURL(file)})}
+ const w=bmp.width,h=bmp.height,s=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);const x=c.getContext('2d');x.drawImage(bmp,0,0,c.width,c.height);
+ if(stamp){const fs=Math.max(14,Math.round(c.width/45));x.font='600 '+fs+'px sans-serif';const t=stamp,tw=x.measureText(t).width;x.fillStyle='rgba(0,0,0,.55)';x.fillRect(c.width-tw-fs*1.2,c.height-fs*2,tw+fs*1.2,fs*2);x.fillStyle='#fff';x.fillText(t,c.width-tw-fs*.6,c.height-fs*.6)}
+ return await new Promise(r=>c.toBlob(r,'image/jpeg',.82))}
+function pickPhotos(id,capture){const inp=document.createElement('input');inp.type='file';inp.accept='image/*';if(capture)inp.setAttribute('capture','environment');else inp.multiple=true;inp.style.display='none';document.body.appendChild(inp);
+ inp.onchange=async()=>{const fs=[...inp.files];inp.remove();if(!fs.length)return;const ph=phase;toast('Saving '+fs.length+' photo'+(fs.length>1?'s':'')+'…',2000);let ok=0;
+  for(const f of fs){try{const b=await shrink(f,1600,when(new Date().toISOString())+' · '+(ph==='mi'?'Move-in':'Move-out'));const pid='p'+uid(12);await store.putPhoto(pid,b);URLS[pid]=URL.createObjectURL(b);(S.photos[id]=S.photos[id]||[]).push({id:pid,ph,at:new Date().toISOString()});ok++}catch(e){toast(e&&e.name==='QuotaExceededError'?'Phone storage is full.':'A photo couldn’t be saved — try again.')}}
+  if(ok){touch();flush();render()}};inp.click()}
+function viewPhoto(id,pid){const p=(S.photos[id]||[]).find(q=>q.id===pid);if(!p)return;const x=allItems().find(o=>o.x.id===id),can=!locked(p.ph)&&AS;
+ const o=$('#ov');o.innerHTML='<div class="lb" role="dialog" aria-modal="true" aria-label="Photo"><div class="bar"><span class="small">'+esc(x?x.r.n+' · '+x.x.t:'')+'<br>'+(p.ph==='mi'?'Move-in':'Move-out')+' · '+esc(when(p.at))+'</span><button class="ib" type="button" data-lb="close" aria-label="Close">'+IC.x+'</button></div><img alt="" src="'+esc(purl(p.id))+'"><div class="bar">'+(can?'<button class="btn danger sm" type="button" data-lb="del">Delete photo</button>':'<span></span>')+'<button class="btn sm" type="button" data-lb="close">Done</button></div></div>';
+ o.onclick=e=>{const b=e.target.closest('[data-lb]');if(!b)return;if(b.dataset.lb==='del'){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Tap again to delete';return}S.photos[id]=(S.photos[id]||[]).filter(q=>q.id!==pid);touch();flush();store.delPhoto(pid).catch(()=>{});render()}o.innerHTML='';o.onclick=null}}
+/* ---------- signing ---------- */
+async function sign(key){const ph=key.slice(0,2),card=document.querySelector('[data-sigcard="'+key+'"]'),err=card.querySelector('[data-err]'),name=card.querySelector('[data-n]').value.trim(),c=card.querySelector('canvas'),ag=card.querySelector('[data-agree]').checked,left=allItems().length-rated(ph);
+ err.textContent=left?left+' item'+(left>1?'s are':' is')+' not rated yet. Rate every item (N/A is fine) before signing.':!name?'Type your full name.':!c.dataset.drawn?'Sign in the box with your finger.':!ag?'Tick the box to agree.':'';if(err.textContent)return;
+ const o=document.createElement('canvas');o.width=600;o.height=Math.round(600*c.height/c.width);const ox=o.getContext('2d');ox.fillStyle='#fff';ox.fillRect(0,0,o.width,o.height);ox.drawImage(c,0,0,o.width,o.height);
+ let img=o.toDataURL('image/png');
+ S.sig[key]={name,at:new Date().toISOString(),img,hash:await sha(phaseData(ph))};arm='';touch();await flush();render();
+ const sc=$('#s-sign');if(sc)sc.scrollIntoView();
+ if(full(ph)){repMsg='Both parties signed — creating the PDF…';setRep(repMsg);makeCached().then(()=>{repMsg='Signed PDF ready. Tap “Email all parties” to send it.';render();const r=$('#rep');if(r)r.scrollIntoView()},()=>{repMsg='Couldn’t create the PDF — tap Create the signed PDF.';render()})}}
+/* ---------- PDF ---------- */
+
+function loadScript(src,sri){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.integrity=sri;s.crossOrigin='anonymous';s.onload=res;s.onerror=()=>rej(new Error('load'));document.head.appendChild(s)})}
+async function libs(){if(window.jspdf&&window.jspdf.jsPDF&&window.jspdf.jsPDF.API.autoTable)return;try{await loadScript('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js','sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk');await loadScript('https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js','sha384-fCAW/rDWORTbQXSiB7mOg0QtQ5c+r0f544y6XoKjuVva0nMBlCpNUjiFeG5iMdS3')}catch(e){toast('Connect to the internet to create the PDF.');throw e}}
+async function imgData(ref,max){try{if(String(ref).indexOf('data:')===0)return ref;const b=await store.getPhoto(ref);if(!b)return null;const j=await shrink(b,max);return await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(j)})}catch(e){return null}}
+const fname=()=>((S.prop.addr||'Inspection').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||'Inspection')+'-inspection-'+new Date().toISOString().slice(0,10)+'.pdf';
+async function makePDF(){await libs();const {jsPDF}=window.jspdf,d=new jsPDF({unit:'pt',format:'letter'}),W=d.internal.pageSize.getWidth(),H=d.internal.pageSize.getHeight(),M=40,BR=[155,58,36],COL={Good:[47,125,79],Fair:[168,103,15],Poor:[184,50,43]};
+ const hasMO=full('mi')&&(rated('mo')>0||locked('mo'));let y=M;
+ d.setFont('helvetica','bold');d.setFontSize(18);d.text('Move-In / Move-Out Inspection Report',M,y+8);y+=30;d.setFontSize(13);d.setTextColor(...BR);d.text(d.splitTextToSize(S.prop.addr||'',W-2*M),M,y);d.setTextColor(30);y+=16;
+ d.setFont('helvetica','normal');d.setFontSize(9);d.setTextColor(90);d.text('Generated '+when(new Date().toISOString())+'   Status: '+statusOf(S)[0],M,y);d.setTextColor(30);y+=10;
+ const I=S.info;d.autoTable({startY:y,theme:'grid',margin:{left:M,right:M},styles:{fontSize:9,cellPadding:4},headStyles:{fillColor:BR},head:[['Lease & parties','']],body:[['Tenant(s)',I.tenants||''],['Tenant email / phone',[I.temails,I.tphone].filter(Boolean).join('  ')],['Landlord / agent',I.landlord||''],['Landlord email',I.lemail||''],['Lease term',[day(I.start),day(I.end)].filter(Boolean).join(' to ')],['Security deposit',I.deposit?usd(money(I.deposit)):''],['Move-in inspection',day(I.miDate)],['Move-out inspection',day(I.moDate)],['Forwarding address',I.fwd||'']].filter(r=>r[1]),columnStyles:{0:{cellWidth:140,fontStyle:'bold'}}});
+ let cy=d.lastAutoTable.finalY;
+ for(const r of S.rooms){const body=r.it.map(x=>{const o=S.items[x.id]||{};return hasMO?[x.t,CN[o.mi]||'-',o.min||'',CN[o.mo]||'-',o.mon||'',money(o.cost)?usd(money(o.cost)):'']:[x.t,CN[o.mi]||'-',o.min||'']});
+  d.autoTable({startY:cy+16,margin:{left:M,right:M},theme:'striped',styles:{fontSize:8.5,cellPadding:3.5,overflow:'linebreak'},headStyles:{fillColor:[51,65,77]},head:[[{content:r.fl+'  |  '+r.n,colSpan:hasMO?6:3,styles:{fillColor:BR,fontSize:10}}],hasMO?['Item','Move-in','Notes','Move-out','Notes','Charge']:['Item','Condition','Notes']],body,columnStyles:hasMO?{0:{cellWidth:120},1:{cellWidth:50},3:{cellWidth:52},5:{cellWidth:50,halign:'right'}}:{0:{cellWidth:170},1:{cellWidth:70}},
+   didParseCell:h=>{if(h.section==='body'&&(h.column.index===1||h.column.index===3)&&COL[h.cell.raw]){h.cell.styles.textColor=COL[h.cell.raw];h.cell.styles.fontStyle='bold'}}});
+  cy=d.lastAutoTable.finalY;
+  const ps=r.it.flatMap(x=>(S.photos[x.id]||[]).filter(p=>hasMO||p.ph==='mi').map(p=>({p,t:x.t})));
+  if(ps.length){const g=10,cw=(W-2*M-2*g)/3,ch=cw*.75;let col=0,py=cy+10;
+   for(const {p,t} of ps){if(col===0&&py+ch+22>H-M){d.addPage();py=M}const im=await imgData(p.id,700),px=M+col*(cw+g);
+    if(im)d.addImage(im,'JPEG',px,py,cw,ch);else{d.setDrawColor(200);d.rect(px,py,cw,ch);d.setFontSize(8);d.text('Photo unavailable',px+6,py+14)}
+    d.setFontSize(7.5);d.setTextColor(70);d.text(d.splitTextToSize(t+' - '+(p.ph==='mi'?'Move-in':'Move-out')+' - '+when(p.at),cw)[0],px,py+ch+10);d.setTextColor(30);
+    col++;if(col===3){col=0;py+=ch+20}}
+   cy=col?py+ch+14:py-6}}
+ d.autoTable({startY:cy+16,margin:{left:M,right:M},theme:'grid',styles:{fontSize:9,cellPadding:4},headStyles:{fillColor:BR},head:[['Keys, remotes & meters','Move-in','Move-out']],body:KEYS.map((k,i)=>{const o=S.keys['k'+i]||{};return [k,o.mi||'',o.mo||'']})});cy=d.lastAutoTable.finalY;
+ if(hasMO){const list=allItems().filter(o=>worse(o.x.id)||money((S.items[o.x.id]||{}).cost)>0),tot=list.reduce((a,o)=>a+money(S.items[o.x.id].cost),0),dep=money(I.deposit);
+  d.autoTable({startY:cy+16,margin:{left:M,right:M},theme:'grid',styles:{fontSize:9,cellPadding:4},headStyles:{fillColor:BR},head:[['Move-out charges','Move-in / out','Notes','Charge']],body:list.map(o=>{const v=S.items[o.x.id];return [o.r.n+': '+o.x.t,(CN[v.mi]||'-')+' / '+(CN[v.mo]||'-'),v.mon||'',usd(money(v.cost))]}).concat([[{content:'Total charges',colSpan:3,styles:{fontStyle:'bold'}},{content:usd(tot),styles:{fontStyle:'bold'}}],[{content:'Security deposit',colSpan:3},usd(dep)],[{content:'Balance to return (before interest)',colSpan:3,styles:{fontStyle:'bold'}},{content:usd(Math.max(0,dep-tot)),styles:{fontStyle:'bold'}}]]),columnStyles:{3:{halign:'right',cellWidth:70}}});cy=d.lastAutoTable.finalY}
+ const sigs=[['miT','Tenant - move-in'],['miL','Landlord - move-in'],['moT','Tenant - move-out'],['moL','Landlord - move-out']].filter(([k])=>S.sig[k]);
+ if(sigs.length){if(cy+150>H-M){d.addPage();cy=M}else cy+=24;d.setFont('helvetica','bold');d.setFontSize(12);d.text('Electronic signatures',M,cy);d.setFont('helvetica','normal');d.setFontSize(7.5);d.setTextColor(110);const disc=d.splitTextToSize('Each party signed electronically after reviewing the record above and agreed the signature has the same effect as a handwritten one. The fingerprint is a SHA-256 digest of the record at the moment of signing.',W-2*M);d.text(disc,M,cy+12);d.setTextColor(30);cy+=12+disc.length*9;const sw=(W-2*M-20)/2;let col=0;
+  for(const [k,label] of sigs){const s=S.sig[k];if(col===0&&cy+120>H-M){d.addPage();cy=M}const px=M+col*(sw+20),im=await imgData(s.img,600);d.setDrawColor(210);d.rect(px,cy+6,sw,64);if(im)d.addImage(im,'PNG',px+4,cy+8,sw-8,60);
+   d.setFontSize(9);d.setTextColor(30);d.text(label+': '+s.name,px,cy+82);d.setFontSize(7.5);d.setTextColor(90);d.text('Signed '+when(s.at)+'  |  fingerprint '+s.hash,px,cy+93);d.setTextColor(30);col++;if(col===2){col=0;cy+=110}}
+  if(col)cy+=110}
+ const n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i);d.setFontSize(7.5);d.setTextColor(130);d.text((S.prop.addr||'')+'  |  Page '+i+' of '+n,M,H-18)}
+ return d.output('blob')}
+const b64=b=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]);fr.readAsDataURL(b)});
+function setRep(t){repMsg=t;const e=$('#repmsg');if(e)e.textContent=t}
+let PDFB=null;
+const subj=ph=>(ph==='mi'?'Move-in':'Move-out')+' inspection report — '+(S.prop.addr||'rental property');
+function mailBody(ph){const n=ph==='mi'?'move-in':'move-out',sg=['T','L'].map(k=>S.sig[ph+k]).filter(Boolean).map(s=>s.name+' ('+when(s.at)+')').join('; ');return 'Hello,\n\nHere is the signed '+n+' inspection report for '+(S.prop.addr||'the rental property')+'.\n\nSigned by: '+(sg||'not yet signed')+'\nItems inspected: '+allItems().length+'\n\nPlease keep this PDF for your records.'}
+async function makeCached(){if(PDFB&&PDFB.key===S.updated)return PDFB;busy=true;try{const b=await makePDF();PDFB={key:S.updated,blob:b,name:fname()};return PDFB}finally{busy=false}}
+function saveBlob(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),120000)}
+function canShareFile(f){try{return !!(navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){return false}}
+function markSent(ph,to){S.sent[ph]={at:new Date().toISOString(),to};touch();flush()}
+async function doShare(mode){if(!PDFB)return;const ph=phase,to=emails(),file=new File([PDFB.blob],PDFB.name,{type:'application/pdf'});
+ if(mode==='mail'&&to.length){try{navigator.clipboard&&navigator.clipboard.writeText(to.join(', ')).catch(()=>{})}catch(e){}}
+ if(canShareFile(file)){try{await navigator.share({files:[file],title:subj(ph),text:mailBody(ph)+(mode==='mail'&&to.length?'\n\nTo: '+to.join(', '):'')});if(full(ph))markSent(ph,mode==='mail'?to:[]);setRep(mode==='mail'&&to.length?'Shared. If you chose email, the addresses were copied — paste them into “To”.':'Shared.');if(full(ph))render()}catch(e){if(e&&e.name!=='AbortError')setRep('Sharing didn’t work here — use Download, then email the file.')}return}
+ saveBlob(PDFB.blob,PDFB.name);if(mode==='mail'&&to.length){setRep('PDF downloaded. Tap “open an email to all parties” below and attach it.');if(full(ph))markSent(ph,to)}else setRep('PDF downloaded.')}
+async function makeReport(){if(busy)return;setRep('Creating the PDF…');const b=document.querySelector('[data-act="make"]');if(b)b.disabled=true;try{await makeCached();repMsg='PDF ready.';render()}catch(e){busy=false;setRep('The PDF couldn’t be created — try again.');if(b)b.disabled=false}}
+async function backup(){const ph={};for(const p of Object.values(S.photos).flat()){const b=await store.getPhoto(p.id);if(b)ph[p.id]=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b)})}
+ const blob=new Blob([JSON.stringify({format:'rental-inspection-backup',v:1,id:SID,saved:new Date().toISOString(),doc:S,photos:ph})],{type:'application/json'}),name=fname().replace(/\.pdf$/,'')+'-backup.json',file=new File([blob],name,{type:'application/json'});
+ if(canShareFile(file)){try{await navigator.share({files:[file],title:'Inspection backup — '+(S.prop.addr||'')});setRep('Backup shared — keep it somewhere safe.');return}catch(e){if(e&&e.name==='AbortError')return}}
+ saveBlob(blob,name);setRep('Backup downloaded — keep it somewhere safe (email it to yourself or save to Drive / iCloud).')}
+function restore(){const inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json';inp.style.display='none';document.body.appendChild(inp);
+ inp.onchange=async()=>{const f=inp.files[0];inp.remove();if(!f)return;try{const j=JSON.parse(await f.text());if(!j||j.format!=='rental-inspection-backup'||!j.doc||!Array.isArray(j.doc.rooms))throw 0;
+  const id=/^[a-z0-9]{4,20}$/.test(String(j.id))?String(j.id):uid(10);for(const [pid,du] of Object.entries(j.photos||{})){if(!/^[A-Za-z0-9]+$/.test(pid)||String(du).indexOf('data:image/')!==0)continue;const b=await (await fetch(du)).blob();await store.putPhoto(pid,b)}
+  const doc=norm(j.doc);await store.put(id,doc);LIST=LIST.filter(d=>d._id!==id).concat([Object.assign({_id:id},doc)]);if(SID===id){SID=null}toast('Restored '+(doc.prop.addr||'inspection')+'.');go('#i-'+id)}catch(e){toast('That file isn’t an inspection backup.')}};inp.click()}
+/* ---------- events ---------- */
+function setPath(p,v){const k=p.split('.');if(k[0]==='prop')S.prop[k[1]]=v;else if(k[0]==='info')S.info[k[1]]=v;else if(k[0]==='items')it(k[1])[k[2]]=v;else if(k[0]==='keys'){(S.keys[k[1]]=S.keys[k[1]]||{})[k[2]]=v}}
+root.addEventListener('input',e=>{const p=e.target.dataset&&e.target.dataset.f;if(!p||!S)return;setPath(p,e.target.value);touch()});
+root.addEventListener('change',e=>{const p=e.target.dataset&&e.target.dataset.f;if(p&&/cost$|deposit$/.test(p)&&view.v==='insp'){const s=$('#s-sum');if(s)s.innerHTML=sumV()}});
+root.addEventListener('submit',async e=>{if(e.target.id!=='newf')return;e.preventDefault();const f=new FormData(e.target),g=k=>String(f.get(k)||'').trim();if(!g('addr')){toast('Enter the property address.');return}
+ const t=g('tpl')||'t:th';let rooms;if(t.indexOf('c:')===0){const src=LIST.find(d=>d._id===t.slice(2));rooms=src?copyRooms(norm(src).rooms):mkRooms(TPL.th.r)}else rooms=mkRooms((TPL[t.slice(2)]||TPL.th).r);
+ const id=uid(10),now=new Date().toISOString(),doc={v:2,created:now,updated:now,prop:{addr:g('addr')},info:{tenants:g('tenants'),temails:g('temails'),landlord:g('landlord'),lemail:g('lemail'),deposit:g('deposit'),miDate:g('miDate'),start:g('miDate')},rooms,items:{},photos:{},keys:{},sig:{},sent:{}};
+ const btn=e.target.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Creating…';
+ try{await store.put(id,doc);LIST=LIST.filter(d=>d._id!==id).concat([Object.assign({_id:id},doc)]);go('#i-'+id)}catch(err){btn.disabled=false;btn.textContent='Create inspection';toast('Couldn’t save it — this browser may be in private mode.')}});
+root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+ if(D.go){go(D.go);return}
+ if(D.jump){const t=document.getElementById(D.jump);if(t){if(t.tagName==='DETAILS')t.open=true;t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}return}
+ if(D.phase){setPhase(D.phase);repMsg='';render();return}
+ if(D.c){const o=it(D.id);o[phase]=o[phase]===D.c?'':D.c;touch();b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(o[phase]===x.dataset.c)));const card=b.closest('.icard');if(card&&phase==='mo')card.classList.toggle('worse',!!worse(D.id));const st=$('#st');if(st&&view.v==='room'){const rm=S.rooms.find(r=>r.id===view.rid);st.textContent=rated(phase,rm.it.map(x=>({r:rm,x})))+'/'+rm.it.length}return}
+ if(D.photo){pickPhotos(D.photo,!!D.cap);return}
+ if(D.view){const [id,pid]=D.view.split('|');viewPhoto(id,pid);return}
+ if(D.clear){const c=document.querySelector('[data-pad="'+D.clear+'"]');c.getContext('2d').clearRect(0,0,c.width,c.height);delete c.dataset.drawn;return}
+ if(D.sign){sign(D.sign);return}
+ const a=D.act;if(!a)return;
+ if(a==='make')makeReport();
+ else if(a==='pdf'){if(PDFB){saveBlob(PDFB.blob,PDFB.name);setRep('PDF downloaded — open it to print.')}}
+ else if(a==='share')doShare('share');
+ else if(a==='mail')doShare('mail');
+ else if(a==='backup')backup();
+ else if(a==='restore')restore();
+ else if(a==='unlock'){if(arm!=='unlock'){arm='unlock';render();return}delete S.sig[phase+'T'];delete S.sig[phase+'L'];arm='';touch();render()}
+ else if(a==='del'){if(arm!=='del'){arm='del';render();return}arm='';const id=SID;clearTimeout(saveT);saveT=null;SID=null;S=null;const gone=Object.values((LIST.find(d=>d._id===id)||{}).photos||{}).flat();store.del(id).then(()=>{gone.forEach(p=>store.delPhoto(p.id).catch(()=>{}));toast('Inspection deleted.')},()=>toast('Couldn’t delete it.'));LIST=LIST.filter(d=>d._id!==id);go('#')}
+ else if(a==='addroom'){const f=$('#nrf').value.trim()||'Other',n=$('#nrn').value.trim();if(!n){toast('Type a room name.');return}const r={id:uid(6),fl:f,n,it:['Walls & paint','Flooring','Lights & switches'].map(t=>({id:uid(8),t}))};const last=S.rooms.map(x=>x.fl).lastIndexOf(f);S.rooms.splice(last<0?S.rooms.length:last+1,0,r);touch();go('#r-'+SID+'-'+r.id)}
+ else if(a==='additem'){const t=$('#nit').value.trim();if(!t){toast('Type an item name.');return}S.rooms.find(r=>r.id===view.rid).it.push({id:uid(8),t});touch();render()}
+ else if(a==='delroom'){if(arm!=='delroom'){arm='delroom';render();return}arm='';S.rooms=S.rooms.filter(r=>r.id!==view.rid);touch();go('#i-'+SID)}});
+/* ---------- boot ---------- */
+addEventListener('pagehide',()=>{if(saveT)flush()});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&saveT)flush()});
+async function startList(){try{LIST=await store.all();listState='ok'}catch(e){listState='err'}route()}
+(async()=>{IDB=await idbOpen();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}startList()})();
+render(true);
+}</script></body></html>
